@@ -1,0 +1,54 @@
+id: data
+title: 数据采集
+version: "1.0"
+north_star: 先确认数据能不能支撑判断，再谈采集规模；采不到、采不准、采不准卖，都是成本。
+default_question: 这批数据现在该采、该换源，还是先做小样本验证？
+lenses: [data, business, risk, operations, contrarian]
+contradiction: [覆盖, 合规]
+keywords: [数据, 采集, 来源, 样本, 字段, 覆盖, 质量, 合规, 隐私, 授权, 清洗, 对账, 名录]
+budget_label: 本轮采集预算
+guardrails:
+  - 不采集法律禁止或来源不明的数据
+  - 个人信息最小化，能聚合就不留个体
+  - 先做 100 条小样本验收，再放量
+  - 每条数据保留来源、时间、授权链路
+leading_indicators:
+  - metric: sample_quality
+    label: 小样本可用率
+    target: ">= 85%"
+    window: 3 天
+    action: 低于 70% 则换源
+  - metric: coverage
+    label: 目标字段覆盖率
+    target: ">= 80%"
+    window: 7 天
+    action: 低于 60% 则缩范围
+  - metric: cost_per_valid
+    label: 单条有效数据成本
+    target: "<= 预算单价"
+    window: 7 天
+    action: 超标则停采谈判
+falsifiers:
+  - metric: sample_quality
+    threshold: "< 70%"
+    window: 3 天
+    action: 停止放量，换源
+  - metric: legal_risk
+    threshold: "出现未授权个人信息"
+    window: 即时
+    action: 立即停采并清理
+kill_criteria:
+  - 来源授权无法证明
+  - 小样本可用率连续两次低于 60%
+  - 单条有效数据成本超过替代方案 2 倍
+beliefs:
+  - claim: 数据的价值取决于"能不能支撑一个具体判断"，不是条数
+    confidence: 0.75
+  - claim: 来源合规是数据业务的地基，不能先上车后补票
+    confidence: 0.8
+push:
+  cadence: daily
+  quiet_hours: [22, 8]
+  max_per_day: 2
+  channels: [dsh]
+human_gate: true

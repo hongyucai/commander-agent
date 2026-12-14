@@ -1,0 +1,58 @@
+id: market
+title: 市场与增长
+version: "1.0"
+north_star: 在现金流安全的前提下买增长；先证明单位经济模型，再放大投放。
+default_question: 这笔增长预算现在该投、该缩，还是先做小规模投放实验？
+lenses: [business, customer, risk, operations, contrarian]
+contradiction: [增长, 现金]
+keywords: [获客, 投放, 线索, 转化, 客单价, 复购, 渠道, 预算, 增长, 现金流, ROI, CAC]
+budget_label: 本轮增长预算
+guardrails:
+  - 单渠道单次测试预算不超过总预算的 20%
+  - 现金覆盖低于 3 个月时禁止追加不可撤回的投放
+  - 不把"线索增长"当成"收入增长"
+  - 所有投放必须预设停手线
+leading_indicators:
+  - metric: cac
+    label: 获客成本
+    target: "<= 目标 CAC 的 1.1 倍"
+    window: 14 天
+    action: 超标先降价/换素材，不追加预算
+  - metric: conversion
+    label: 线索转成交
+    target: ">= 基线 6%"
+    window: 14 天
+    action: 低于 4% 则停投复盘
+  - metric: payback
+    label: 回款周期
+    target: "<= 45 天"
+    window: 30 天
+    action: 拉长则改小单快返
+falsifiers:
+  - metric: cac
+    threshold: "> 目标 CAC 的 1.3 倍"
+    window: 14 天
+    action: 立即停止该渠道
+  - metric: conversion
+    threshold: "< 4%"
+    window: 14 天
+    action: 停投，回到产品/话术
+  - metric: cash_months
+    threshold: "< 2 个月"
+    window: 即时
+    action: 冻结所有新增投放
+kill_criteria:
+  - 连续 14 天 CAC 高于目标 1.3 倍
+  - 现金覆盖跌破 2 个月
+  - 线索增长但成交率连续 3 周下降，且无产品侧解释
+beliefs:
+  - claim: 线索增长不等于收入增长，转化率是增长质量的照妖镜
+    confidence: 0.7
+  - claim: 现金流是增长预算的硬约束，不是事后才看的指标
+    confidence: 0.75
+push:
+  cadence: daily
+  quiet_hours: [21, 8]
+  max_per_day: 3
+  channels: [dsh, webhook]
+human_gate: false

@@ -1,0 +1,10 @@
+- insert:
+    - id: commander
+      name: '@local/dsh-commander'
+      config:
+        python: python3
+        timeoutMs: 120000
+        # workspace 默认取本插件所在仓库根目录（含 commander/ 的那一层）。
+        # 如果 DSH 从别处启动或插件被复制到别处，取消注释并填绝对路径：
+        # workspace: /absolute/path/to/commander-agent
+        # state: /absolute/path/to/state/commander

@@ -1,0 +1,8 @@
+{"title":"短视频线索增长","content":"抖音后台：近 4 周线索从 120 条/周增至 210 条/周，+75%；主要来自本地装修业主。","source":"抖音后台","reliability":0.82,"tags":["demand","leads","growth"],"direction":"support","payload":{"belief":"短视频是当前获客主渠道","metric":"leads","value":210}}
+{"title":"同行案例","content":"两家同行用短视频月获 60–80 单，单条线索成本约 150 元；样本仅 2 家，未做对照。","source":"行业访谈","reliability":0.55,"tags":["benchmark","leads"],"direction":"support","payload":{"belief":"短视频是当前获客主渠道"}}
+{"title":"内容素材可复用","content":"已有 30 条工地实拍素材和 3 个可复用脚本，边际制作成本低。","source":"内容团队","reliability":0.7,"tags":["content","cost"],"direction":"support"}
+{"title":"线索转成交下降","content":"CRM：近 4 周线索转成交从 9% 降至 4.5%，主要卡在设计方案确认和报价。","source":"CRM","reliability":0.9,"tags":["conversion","efficiency"],"direction":"oppose","payload":{"belief":"线索增长不等于收入增长，转化率是增长质量的照妖镜","metric":"conversion","value":4.5}}
+{"title":"获客成本上升","content":"财务：单条有效线索成本从 180 元升至 320 元，投放 ROI 从 2.1 降至 1.2。","source":"财务","reliability":0.9,"tags":["cac","cost","roi"],"direction":"oppose","payload":{"belief":"线索增长不等于收入增长，转化率是增长质量的照妖镜","metric":"cac","value":320}}
+{"title":"现金覆盖偏低","content":"现金及等价物覆盖 2.1 个月固定支出，低于 3 个月安全线。","source":"财务","reliability":0.95,"tags":["cash","risk"],"direction":"oppose","payload":{"belief":"现金流是增长预算的硬约束，不是事后才看的指标","metric":"cash_months","value":2.1}}
+{"title":"平台算法政策调整","content":"平台 7 月起调整本地生活流量分配，官方未给出稳定预期。","source":"平台公告","reliability":0.75,"tags":["policy","uncertainty"],"direction":"neutral"}
+{"title":"区域需求走弱","content":"区域陶瓷出口额同比 -6%，本地装修需求指数连续 2 个月回落。","source":"海关/行业协会","reliability":0.8,"tags":["macro","demand"],"direction":"oppose","payload":{"belief":"区域需求在走弱","metric":"export_yoy","value":-6}}

@@ -1,0 +1,17 @@
+# Copy to knowledge/signals.yaml to enable the optional knowledge sensor.
+# Lists (or dicts containing lists) of objects with title/name/summary/content.
+- title: 工程渠道账期拉长、回款分化
+  content: 工程/精装渠道议价能力下降，账期普遍拉长，部分项目出现逾期；工程单的"规模"不再等于"利润"。
+  source: 行业访谈
+  reliability: 0.6
+  tags: [cash, risk, demand]
+- title: 本地生活平台流量政策调整
+  content: 平台调整区域流量分配，官方未给出稳定预期；同时鼓励 1 分钟以上知识类视频。
+  source: 平台公告
+  reliability: 0.7
+  tags: [policy, growth, uncertainty]
+- title: 家居出口与跨境电商结构性增长
+  content: 跨境电商小单快反、海外仓与区域贸易协定带来增量，但退货率、认证与汇率风险同步上升。
+  source: 海关/平台公开数据 + 行业观察
+  reliability: 0.55
+  tags: [demand, growth, risk]

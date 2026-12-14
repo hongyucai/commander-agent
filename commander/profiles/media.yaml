@@ -1,0 +1,54 @@
+id: media
+title: 内容与传播
+version: "1.0"
+north_star: 用真实案例和可验证的专业性换信任，而不是用标题党和流量换一次性点击。
+default_question: 这轮内容/渠道该加码、换方向，还是先做小样本测试？
+lenses: [customer, content, business, risk, contrarian]
+contradiction: [流量, 信任]
+keywords: [内容, 传播, 公众号, 短视频, 直播, 选题, 阅读, 完播, 转化, 品牌, 舆情, 投放]
+budget_label: 本轮内容预算
+guardrails:
+  - 不编造案例、数据、客户证言；引用必须能回溯
+  - 医疗、金融、法律等敏感表述必须人工复核
+  - 不为了完播率牺牲事实完整性
+  - 同一选题 7 天内不重复轰炸同一人群
+leading_indicators:
+  - metric: completion
+    label: 完播/读完率
+    target: ">= 25%"
+    window: 7 天
+    action: 低于 15% 则换开头结构
+  - metric: qualified_lead
+    label: 有效咨询
+    target: ">= 每周 5 条"
+    window: 14 天
+    action: 无有效咨询则换选题
+  - metric: negative_sentiment
+    label: 负向舆情
+    target: "<= 1%"
+    window: 7 天
+    action: 出现集中负评立即停发复盘
+falsifiers:
+  - metric: completion
+    threshold: "< 12%"
+    window: 7 天
+    action: 停该形式，改回案例长文
+  - metric: qualified_lead
+    threshold: "连续 3 周为 0"
+    window: 21 天
+    action: 停更该渠道
+kill_criteria:
+  - 连续 3 周无有效咨询且无品牌搜索增长
+  - 出现无法核实的事实性错误
+  - 平台规则变化导致账号不可持续
+beliefs:
+  - claim: 内容的第一目标是建立信任，第二目标才是获取线索
+    confidence: 0.65
+  - claim: 平台流量波动是常态，不能被单周数据带着改战略
+    confidence: 0.7
+push:
+  cadence: weekly
+  quiet_hours: [22, 8]
+  max_per_day: 2
+  channels: [dsh]
+human_gate: false

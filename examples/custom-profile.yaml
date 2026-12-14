@@ -1,0 +1,56 @@
+# Example: a custom domain pack. Copy to commander/profiles/hiring.yaml
+# and run: python -m commander tick --profile hiring --question "..."
+id: hiring
+title: 招聘决策
+version: "1.0"
+north_star: 先证明岗位真的缺人，再招人；宁可用可验证的试用任务替代面试印象。
+default_question: 这个岗位现在该招、该外包，还是先用项目制验证？
+lenses: [business, operations, risk, contrarian]
+contradiction: [速度, 质量]
+keywords: [招聘, 岗位, 人选, 面试, 试用, 外包, 编制, 成本, 交付, 流失]
+budget_label: 本轮招聘预算
+guardrails:
+  - 发 offer 前必须明确试用期目标和退出条件
+  - 不超过团队现有编制对应的年度人力预算
+  - 不因为"最近很忙"就跳过岗位必要性验证
+  - 候选人隐私数据不进入长期账本
+leading_indicators:
+  - metric: time_to_hire
+    label: 到岗周期
+    target: "<= 45 天"
+    window: 30 天
+    action: 超过 60 天则考虑外包
+  - metric: probation_pass
+    label: 试用期通过率
+    target: ">= 80%"
+    window: 试用期
+    action: 低于 60% 则复盘选人标准
+  - metric: task_completion
+    label: 试用任务完成度
+    target: ">= 80%"
+    window: 2 周
+    action: 低于 60% 则提前止损
+falsifiers:
+  - metric: time_to_hire
+    threshold: "> 60 天"
+    window: 30 天
+    action: 改外包或缩范围
+  - metric: probation_pass
+    threshold: "< 60%"
+    window: 试用期
+    action: 暂停该渠道并复盘
+kill_criteria:
+  - 岗位必要性连续 2 个月无法用任务量证明
+  - 试用期通过率连续两批低于 60%
+  - 候选人隐私合规无法保证
+beliefs:
+  - claim: 招聘的最大成本不是招错人，而是招了一个本来不需要的岗位
+    confidence: 0.7
+  - claim: 可验证的试用任务比面试印象更能预测交付能力
+    confidence: 0.65
+push:
+  cadence: weekly
+  quiet_hours: [21, 8]
+  max_per_day: 2
+  channels: [dsh]
+human_gate: true

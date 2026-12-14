@@ -1,0 +1,26 @@
+{
+  "name": "@local/dsh-commander",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "指挥官智能体：跨项目决策、任务实施、内容/数据/市场/软硬件的「指路人」",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "author": "Commander Agent contributors"
+}

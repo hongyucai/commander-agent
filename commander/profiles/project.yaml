@@ -1,0 +1,54 @@
+id: project
+title: 项目决策
+version: "1.0"
+north_star: 用最小可逆成本，把不确定性变成可验证的事实，而不是用更大的投入掩盖没想清楚。
+default_question: 这个项目现在该继续投入、收缩，还是先做一个可验证的小实验？
+lenses: [business, customer, technical, risk, operations, contrarian]
+contradiction: [速度, 确定性]
+keywords: [项目, 立项, 里程碑, 预算, 交付, 范围, 排期, 资源, 回本, 验收]
+budget_label: 本轮项目投入
+guardrails:
+  - 单次新增投入不超过项目剩余预算的 10%
+  - 不可逆动作（裁员、断供、独家承诺、开模、长期租约）必须人工签字
+  - 任何结论都必须列出至少一条"什么情况下不成立"
+  - 不用行业平均值替代本项目的真实数据
+leading_indicators:
+  - metric: milestone_slip
+    label: 里程碑延期
+    target: "<= 5 天"
+    window: 14 天
+    action: 延期超过 10 天则缩范围
+  - metric: burn_rate
+    label: 现金消耗
+    target: "<= 预算 1.1 倍"
+    window: 30 天
+    action: 超支则冻结非关键路径
+  - metric: acceptance
+    label: 阶段验收通过率
+    target: ">= 80%"
+    window: 2 个里程碑
+    action: 低于 60% 则回退方案
+falsifiers:
+  - metric: milestone_slip
+    threshold: "> 10 天"
+    window: 14 天
+    action: 停止扩张，改做范围裁剪
+  - metric: burn_rate
+    threshold: "> 预算 1.1 倍"
+    window: 30 天
+    action: 冻结新增投入
+kill_criteria:
+  - 连续两个里程碑验收不通过，且没有可复用的中间产物
+  - 关键依赖（人/供应商/许可）消失且 30 天内无法替代
+  - 单位经济模型连续 4 周为负且无改善斜率
+beliefs:
+  - claim: 项目最大的成本通常不是做错，而是做太久才发现做错
+    confidence: 0.7
+  - claim: 可逆的小实验比不可逆的大计划更适合高不确定性阶段
+    confidence: 0.65
+push:
+  cadence: daily
+  quiet_hours: [22, 8]
+  max_per_day: 3
+  channels: [dsh, webhook]
+human_gate: true

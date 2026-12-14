@@ -1,0 +1,54 @@
+id: hardware
+title: 软硬件开发
+version: "1.0"
+north_star: 把硬件风险前移到样机和现场，而不是量产后才发现；每一次开模都要有退路。
+default_question: 这个硬件方案现在该开模、该打样，还是先做现场小批量验证？
+lenses: [technical, supply, business, risk, operations, contrarian]
+contradiction: [进度, 可靠性]
+keywords: [硬件, 样机, 打样, 开模, 量产, 供应链, BOM, 认证, EMC, 良率, 现场, 固件, 结构]
+budget_label: 本轮硬件投入
+guardrails:
+  - 开模、量产、独家供货必须人工签字
+  - 关键器件至少两家可替代，否则标注单点风险
+  - 现场验证不少于 2 个真实场景、连续 2 周
+  - 认证未通过不得承诺交付日期
+leading_indicators:
+  - metric: pilot_failure
+    label: 现场故障率
+    target: "<= 3%"
+    window: 2 周
+    action: 超标则回样机
+  - metric: lead_time
+    label: 关键器件交期
+    target: "<= 6 周"
+    window: 30 天
+    action: 超期则找替代料
+  - metric: yield
+    label: 试产良率
+    target: ">= 90%"
+    window: 首批
+    action: 低于 80% 则停量产
+falsifiers:
+  - metric: pilot_failure
+    threshold: "> 8%"
+    window: 2 周
+    action: 停止开模，回样机
+  - metric: certification
+    threshold: "关键认证未通过"
+    window: 即时
+    action: 暂停量产承诺
+kill_criteria:
+  - 关键认证两次未通过且无整改路径
+  - 关键器件单一来源且交期超过 12 周
+  - 现场故障率连续两批高于 8%
+beliefs:
+  - claim: 硬件的最贵错误不是打样贵，而是开模后才发现方案不成立
+    confidence: 0.8
+  - claim: 单点供货风险必须在设计阶段消除，而不是采购阶段祈祷
+    confidence: 0.7
+push:
+  cadence: daily
+  quiet_hours: [22, 8]
+  max_per_day: 3
+  channels: [dsh]
+human_gate: true

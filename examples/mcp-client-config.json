@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "commander": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "commander",
+        "mcp",
+        "--profile",
+        "market",
+        "--workspace",
+        "/absolute/path/to/commander-agent",
+        "--state",
+        "/absolute/path/to/commander-agent/state/commander"
+      ]
+    }
+  }
+}

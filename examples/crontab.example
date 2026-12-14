@@ -1,0 +1,3 @@
+# Deliver due commander pushes every 15 minutes.
+# Adjust paths, profile, and log location for your machine.
+*/15 * * * * cd /opt/commander-agent && /opt/commander-agent/.venv/bin/python -m commander push --profile market >> /var/log/commander-push.log 2>&1

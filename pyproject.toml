@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commander-agent"
+version = "1.0.0"
+description = "A dialectical, evidence-first decision guide for AI agents and their humans."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Commander Agent contributors" }]
+keywords = [
+  "ai-agents",
+  "decision-making",
+  "dialectics",
+  "langgraph",
+  "mcp",
+  "dsh",
+  "evidence",
+  "human-in-the-loop",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/hongyucai/commander-agent"
+Repository = "https://github.com/hongyucai/commander-agent"
+Issues = "https://github.com/hongyucai/commander-agent/issues"
+Documentation = "https://github.com/hongyucai/commander-agent/tree/main/docs"
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=0.2"]
+dev = ["pytest>=8.0", "build>=1.2"]
+
+[project.scripts]
+commander = "commander.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["commander*"]
+
+[tool.setuptools.package-data]
+commander = ["profiles/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

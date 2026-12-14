@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use Commander Agent in academic or professional work, please cite it."
+type: software
+title: "Commander Agent: a dialectical decision guide for AI agents"
+authors:
+  - name: "Commander Agent contributors"
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/hongyucai/commander-agent"
+abstract: >-
+  Commander Agent is an evidence-first, dialectical decision-support agent. It
+  collects signals with provenance, builds multiple perspectives including a
+  mandatory contrarian view, produces a direction card with conditions and
+  falsifiers, schedules proactive pushes, and revises beliefs after outcomes.
+keywords:
+  - AI agents
+  - decision support
+  - dialectics
+  - evidence provenance
+  - human-in-the-loop
+  - LangGraph
+  - MCP
+  - DSH

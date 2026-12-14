@@ -1,0 +1,54 @@
+id: software
+title: 软件研发
+version: "1.0"
+north_star: 先交付可验证的最小闭环，再扩架构；不能演示的复杂度都是负债。
+default_question: 这个技术方案现在该开工、该缩范围，还是先做技术验证？
+lenses: [technical, business, risk, operations, contrarian]
+contradiction: [交付, 质量]
+keywords: [架构, 重构, 多租户, 接口, 性能, 安全, 测试, 上线, 技术债, 研发, 交付, 稳定性]
+budget_label: 本轮研发投入
+guardrails:
+  - 不可逆的数据迁移必须可回滚并先备份
+  - 生产变更必须有测试、灰度、回滚三件套
+  - 不为"未来可能的需求"提前抽象
+  - 安全与权限问题一票否决
+leading_indicators:
+  - metric: cycle_time
+    label: 需求交付周期
+    target: "<= 2 周"
+    window: 30 天
+    action: 超期则缩范围
+  - metric: change_failure
+    label: 变更失败率
+    target: "<= 15%"
+    window: 30 天
+    action: 超标则加测试/灰度
+  - metric: p95_latency
+    label: P95 延迟
+    target: "<= 300ms"
+    window: 7 天
+    action: 超标则回滚
+falsifiers:
+  - metric: change_failure
+    threshold: "> 25%"
+    window: 30 天
+    action: 暂停新功能，修稳定性
+  - metric: cycle_time
+    threshold: "> 4 周"
+    window: 30 天
+    action: 缩范围，砍非核心
+kill_criteria:
+  - 连续两个迭代无法交付可演示闭环
+  - 出现不可回滚的数据损坏
+  - 安全漏洞无法在 7 天内修复
+beliefs:
+  - claim: 软件项目最大的风险是"做了很多，但没有一个能验证的闭环"
+    confidence: 0.7
+  - claim: 可回滚性比上线速度更能决定长期交付效率
+    confidence: 0.65
+push:
+  cadence: daily
+  quiet_hours: [22, 8]
+  max_per_day: 3
+  channels: [dsh]
+human_gate: true
