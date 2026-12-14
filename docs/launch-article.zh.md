@@ -4,6 +4,8 @@
 
 > **模型负责回答，指挥官负责判断。**
 > 不是让 AI 更自信，而是让 AI 更可被反驳。
+>
+> English version: [When AI Starts Acting, Who Owns the Direction?](launch-article.en.md)
 
 ---
 

@@ -13,10 +13,12 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green" />
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue" />
   <img alt="LLM" src="https://img.shields.io/badge/LLM-optional-lightgrey" />
+  <img alt="GitHub stars" src="https://img.shields.io/github/stars/hongyucai/commander-agent" />
 </p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
+  <a href="https://github.com/hongyucai/commander-agent">GitHub</a> ·
   <a href="docs/architecture.zh.md">架构</a> ·
   <a href="docs/domain-packs.md">领域包</a> ·
   <a href="docs/mcp.md">MCP</a> ·
