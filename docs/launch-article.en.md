@@ -5,7 +5,7 @@
 > **Models answer. Commanders judge.**
 > The goal is not to make AI more confident, but to make it easier to argue with.
 >
-> 中文版: [当 AI 开始行动，谁来负责指路？](launch-article.zh.md)
+> 中文版: [当 AI 开始行动，谁来负责指路？](https://github.com/hongyucai/commander-agent/blob/main/docs/launch-article.zh.md)
 
 ---
 
